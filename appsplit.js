@@ -738,7 +738,7 @@ const CONTACT = {
   email: "iaayan3@gmail.com",
   linkedin: "https://linkedin.com/in/aayanislam",
   github: "https://github.com/iaayan3913",
-  cv: "Reports/Islam_Aayan_CV.pdf",
+  cv: "Reports/Islam_Aayan_Website_CV.pdf",
   location: "Luton, UK",
   timeZone: "Europe/London"
 };

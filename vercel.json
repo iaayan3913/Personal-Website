@@ -16,6 +16,11 @@
       "source": "/projectssplit",
       "destination": "/projects",
       "permanent": true
+    },
+    {
+      "source": "/Reports/Islam_Aayan_CV.pdf",
+      "destination": "/Reports/Islam_Aayan_Website_CV.pdf",
+      "permanent": false
     }
   ],
   "headers": [
