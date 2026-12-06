@@ -7,17 +7,9 @@
   <meta name="robots" content="noindex">
   <title>Page not found | Aayan Islam</title>
 
-  <!-- GitHub Pages serves this file for any missing URL, at any depth, so point
-       relative links at the site root: /<repo>/ on github.io, / everywhere else. -->
-  <script>
-    (function () {
-      var onPages = /\.github\.io$/.test(location.hostname);
-      var root = onPages ? "/" + location.pathname.split("/")[1] + "/" : "/";
-      var base = document.createElement("base");
-      base.href = root;
-      document.head.appendChild(base);
-    })();
-  </script>
+  <!-- Vercel serves this file for any missing URL, at any depth, so resolve
+       relative links from the site root. -->
+  <base href="/">
 
   <link rel="icon" type="image/png" href="Images/Logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,5 +54,9 @@
   </footer>
 
   <script src="appsplit.js"></script>
+
+  <!-- Vercel Web Analytics (enable it in the Vercel dashboard: Project > Analytics) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

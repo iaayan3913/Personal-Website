@@ -1,6 +1,4 @@
 # Files that stay in the repo but are not uploaded to Vercel
-.github
 .vscode
 tools
 README.md
-.nojekyll

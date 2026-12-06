@@ -2,8 +2,7 @@
 
 A multi-page portfolio engineered to showcase academic developments, research milestones, and hardware robotics pipelines. Built entirely with pure, modular vanilla architecture—completely free of bulky external frameworks—maximizing rendering speeds and lightweight portable maintainability.
 
-**🌐 Live Production Link:** [https://aayan-islam.vercel.app](https://aayan-islam.vercel.app)  
-**Mirror (GitHub Pages):** [https://iaayan3913.github.io/Personal-Website/](https://iaayan3913.github.io/Personal-Website/)
+**🌐 Live Production Link:** [https://aayan-islam.vercel.app](https://aayan-islam.vercel.app)
 
 ---
 
@@ -13,10 +12,9 @@ A multi-page portfolio engineered to showcase academic developments, research mi
 ├── experiencesplit.html    # Timeline of all experiences
 ├── educationsplit.html     # Academics and internships
 ├── projectssplit.html      # All university and personal projects
-├── 404.html                # Shown by Vercel / GitHub Pages for any missing URL
+├── 404.html                # Shown by Vercel for any missing URL
 ├── vercel.json             # Vercel config: cache + security headers
 ├── .vercelignore           # Repo files that are not uploaded to Vercel
-├── .nojekyll               # Tells GitHub Pages to serve the files as-is
 ├── stylesplit.css          # CSS file 
 ├── appsplit.js             # Automated dynamic runtime calculations & execution script
 ├── Images/                 # Media repository holding profile photos and clip loops
@@ -32,9 +30,9 @@ A multi-page portfolio engineered to showcase academic developments, research mi
 
 The site is plain static files, so there is no build step.
 
-**Vercel (primary).** The GitHub repo is connected to a Vercel project (Framework preset: *Other*, no build command, output directory = repo root). Every push to `main` goes live on the production URL; every push to any other branch gets its own preview URL, so check changes there before merging. `vercel.json` adds caching for `Images/` and `Logos/` and a few security headers.
+The GitHub repo is connected to a Vercel project (Framework preset: *Other*, no build command, output directory = repo root). Every push to `main` goes live on the production URL; every push to any other branch gets its own preview URL, so check changes there before merging. `vercel.json` adds caching for `Images/` and `Logos/` and a few security headers.
 
-**GitHub Pages (mirror).** `.github/workflows/static.yml` still publishes `main` to GitHub Pages. Disable it under *Settings → Pages* once Vercel is the only host.
+**Analytics.** Every page loads Vercel Web Analytics (`/_vercel/insights/script.js`, cookieless). View visitors under *Project → Analytics* in the Vercel dashboard.
 
 **Changing the domain.** The share-preview and canonical tags in the four page files use absolute URLs. If the site moves to a new domain, update them all at once:
 
@@ -42,7 +40,7 @@ The site is plain static files, so there is no build step.
 sed -i 's#https://aayan-islam.vercel.app/#https://NEW-DOMAIN/#g' index.html experiencesplit.html educationsplit.html projectssplit.html
 ```
 
-All asset paths are relative and case-sensitive on both hosts (`Images/PaperCut1.png` is not `Images/papercut1.png`), so match file names exactly when adding media.
+All asset paths are relative and case-sensitive on Vercel (`Images/PaperCut1.png` is not `Images/papercut1.png`), so match file names exactly when adding media.
 
 ## ✨ Interactions
 
