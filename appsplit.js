@@ -883,7 +883,7 @@ function projectCard(proj, sub, asLink) {
   const cover = pickCover(proj);
   const hasVideo = (proj.images || []).some(isVideo);
   const open = asLink
-    ? `<a class="interactive-card project-card reveal" href="projectssplit.html#${proj.id}"${previewAttr(proj)}>`
+    ? `<a class="interactive-card project-card reveal" href="/projects#${proj.id}"${previewAttr(proj)}>`
     : `<article class="interactive-card project-card reveal" tabindex="0" role="button" data-modal-type="projects" data-sub-type="${sub}" data-id="${proj.id}"${previewAttr(proj)}>`;
   return `
     ${open}
@@ -1512,16 +1512,16 @@ function setupCommandPalette() {
 
   // What can be searched
   const items = [
-    { group: "Pages", title: "Home", meta: "Bio, skills and featured projects", href: "index.html", icon: "⌂" },
-    { group: "Pages", title: "Experience", meta: "Work history timeline", href: "experiencesplit.html", icon: "◷" },
-    { group: "Pages", title: "Education", meta: "Degrees and internships", href: "educationsplit.html", icon: "✦" },
-    { group: "Pages", title: "Projects", meta: "University and personal builds", href: "projectssplit.html", icon: "▦" }
+    { group: "Pages", title: "Home", meta: "Bio, skills and featured projects", href: "/", icon: "⌂" },
+    { group: "Pages", title: "Experience", meta: "Work history timeline", href: "/experience", icon: "◷" },
+    { group: "Pages", title: "Education", meta: "Degrees and internships", href: "/education", icon: "✦" },
+    { group: "Pages", title: "Projects", meta: "University and personal builds", href: "/projects", icon: "▦" }
   ];
   Object.keys(DATA.projects).forEach(sub => DATA.projects[sub].forEach(p => items.push({
     group: "Projects",
     title: p.name,
     meta: `${p.category} · ${p.grade}`,
-    href: `projectssplit.html#${p.id}`,
+    href: `/projects#${p.id}`,
     thumb: pickCover(p),
     keywords: `${p.description} ${p.tags.join(" ")} ${sub}`
   })));
@@ -1529,7 +1529,7 @@ function setupCommandPalette() {
     group: "Education & internships",
     title: e.title,
     meta: `${e.institution} · ${e.dates}`,
-    href: `educationsplit.html#${e.id}`,
+    href: `/education#${e.id}`,
     logo: ASSET_LOGOS[e.monogram],
     keywords: `${(e.tags || []).join(" ")} ${e.grade}`
   })));
@@ -1537,7 +1537,7 @@ function setupCommandPalette() {
     group: "Experience",
     title: x.company,
     meta: `${x.roles[0].title} · ${x.startDate} – ${x.endDate}`,
-    href: `experiencesplit.html#${x.id}`,
+    href: `/experience#${x.id}`,
     logo: ASSET_LOGOS[x.monogram],
     keywords: x.roles.map(r => r.title).join(" ")
   }));

@@ -8,12 +8,12 @@ A multi-page portfolio engineered to showcase academic developments, research mi
 
 ## Repository Structure 
 ```directory
-├── index.html              # Home page
-├── experiencesplit.html    # Timeline of all experiences
-├── educationsplit.html     # Academics and internships
-├── projectssplit.html      # All university and personal projects
+├── index.html              # Home page            → /
+├── experience.html         # Experience timeline   → /experience
+├── education.html          # Academics, internships → /education
+├── projects.html           # All projects          → /projects
 ├── 404.html                # Shown by Vercel for any missing URL
-├── vercel.json             # Vercel config: cache + security headers
+├── vercel.json             # Vercel config: clean URLs, old-URL redirects, headers
 ├── .vercelignore           # Repo files that are not uploaded to Vercel
 ├── stylesplit.css          # CSS file 
 ├── appsplit.js             # Automated dynamic runtime calculations & execution script
@@ -30,14 +30,20 @@ A multi-page portfolio engineered to showcase academic developments, research mi
 
 The site is plain static files, so there is no build step.
 
-The GitHub repo is connected to a Vercel project (Framework preset: *Other*, no build command, output directory = repo root). Every push to `main` goes live on the production URL; every push to any other branch gets its own preview URL, so check changes there before merging. `vercel.json` adds caching for `Images/` and `Logos/` and a few security headers.
+The GitHub repo is connected to a Vercel project (Framework preset: *Other*, no build command, output directory = repo root). Every push to `main` goes live on the production URL; every push to any other branch gets its own preview URL, so check changes there before merging. `vercel.json` turns on clean URLs (`projects.html` is served at `/projects`, and `/projects.html` redirects there), permanently redirects the old `*split.html` addresses, and adds caching for `Images/` and `Logos/` plus a few security headers.
+
+**Local preview.** Internal links use root paths like `/projects`, so open the site through a local server that understands clean URLs rather than double-clicking the files:
+
+```bash
+npx serve .
+```
 
 **Analytics.** Every page loads Vercel Web Analytics (`/_vercel/insights/script.js`, cookieless). View visitors under *Project → Analytics* in the Vercel dashboard.
 
 **Changing the domain.** The share-preview and canonical tags in the four page files use absolute URLs. If the site moves to a new domain, update them all at once:
 
 ```bash
-sed -i 's#https://aayan-islam.vercel.app/#https://NEW-DOMAIN/#g' index.html experiencesplit.html educationsplit.html projectssplit.html
+sed -i 's#https://aayan-islam.vercel.app/#https://NEW-DOMAIN/#g' index.html experience.html education.html projects.html
 ```
 
 All asset paths are relative and case-sensitive on Vercel (`Images/PaperCut1.png` is not `Images/papercut1.png`), so match file names exactly when adding media.
