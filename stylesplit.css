@@ -661,6 +661,9 @@ section {
   max-width: 900px;
 }
 
+/* Experience page: header above each timeline, as wide as the timeline */
+.timeline-header { max-width: 900px; }
+
 .timeline::before {
   content: '';
   position: absolute;

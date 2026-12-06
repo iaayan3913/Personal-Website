@@ -17,9 +17,12 @@ const ASSET_LOGOS = {
 // SYSTEM DATA CONFIGURATION LAYER
 // ==========================================================================
 const DATA = {
+  // category decides which timeline an entry appears in on the Experience page:
+  // "technical" (Technical Experience) or "leadership" (Leadership & Community)
   experience: [
     {
       id: "exp-fobe-group",
+      category: "leadership",
       company: "Friends Of Bright Eyes",
       monogram: "FOBE",
       startDate: "Jan 2024",
@@ -72,6 +75,7 @@ const DATA = {
     },
     {
       id:"exp-extend-robotics",
+      category: "technical",
       company: "Extend Robotics",
       monogram: "ER",
       startDate: "Feb 2026",
@@ -103,6 +107,7 @@ const DATA = {
     },
     {
       id: "exp-marvellous",
+      category: "leadership",
       company: "Marvellous Minds",
       monogram: "MM",
       startDate: "Jun 2025",
@@ -132,6 +137,7 @@ const DATA = {
     },
     {
       id: "exp-clarity",
+      category: "technical",
       company: "Clarity (Previously Anecdote)",
       monogram: "CL",
       startDate: "Aug 2025",
@@ -152,6 +158,7 @@ const DATA = {
     },
     {
       id: "exp-inetec",
+      category: "technical",
       company: "INETEC",
       monogram: "IN",
       startDate: "Jun 2025",
@@ -172,6 +179,7 @@ const DATA = {
     },
     {
       id: "exp-venue-central",
+      category: "leadership",
       company: "Venue Central",
       monogram: "VC",
       startDate: "Jul 2022",
@@ -740,7 +748,7 @@ const FINE_POINTER = window.matchMedia("(hover: hover) and (pointer: fine)").mat
 
 document.addEventListener("DOMContentLoaded", () => {
   // Target hooks check page existence prior to appending loops
-  if (document.getElementById("experience-timeline")) renderExperience();
+  if (document.querySelector(".timeline[data-category]")) renderExperience();
   if (document.getElementById("formal-edu-grid")) renderEducation();
   if (document.getElementById("university-panel")) renderProjects();
   if (document.getElementById("featured-grid")) renderFeatured();
@@ -757,7 +765,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (document.getElementById("ticker-text")) startKeywordTicker();
   if (document.getElementById("pendulum-canvas")) setupPendulum();
-  if (document.getElementById("experience-timeline")) setupTimelineProgress();
+  if (document.querySelector(".timeline[data-category]")) setupTimelineProgress();
   setupPointerEffects();
   setupCardPreviews();
   setupCounters();
@@ -810,8 +818,19 @@ function getLogoMarkup(monogramString) {
 // Experience
 // --------------------------------------------------------------------------
 function renderExperience() {
-  const container = document.getElementById("experience-timeline");
-  container.innerHTML = DATA.experience.map(item => `
+  // One timeline per category; an entry without a category goes in the technical one
+  document.querySelectorAll(".timeline[data-category]").forEach(container => {
+    const items = DATA.experience.filter(item => (item.category || "technical") === container.dataset.category);
+    container.innerHTML = items.map(experienceItem).join('');
+  });
+
+  // The entries are rendered after load, so a #company link (e.g. from search) is honoured here
+  const linked = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
+  if (linked && linked.classList.contains("timeline-item")) linked.scrollIntoView({ block: "start" });
+}
+
+function experienceItem(item) {
+  return `
     <div class="timeline-item reveal" id="${item.id}">
       <div class="timeline-dot main-company-dot"></div>
       <div class="experience-card structured-group-card spot">
@@ -839,11 +858,7 @@ function renderExperience() {
         </div>
       </div>
     </div>
-  `).join('');
-
-  // The entries are rendered after load, so a #company link (e.g. from search) is honoured here
-  const linked = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
-  if (linked && container.contains(linked)) linked.scrollIntoView({ block: "start" });
+  `;
 }
 
 // --------------------------------------------------------------------------
@@ -1400,24 +1415,27 @@ function setupMarquee() {
 }
 
 function setupTimelineProgress() {
-  const timeline = document.getElementById("experience-timeline");
-  const fill = document.createElement("div");
-  fill.className = "timeline-progress";
-  fill.setAttribute("aria-hidden", "true");
-  timeline.appendChild(fill);
-  const items = [...timeline.querySelectorAll(".timeline-item")];
+  const timelines = [...document.querySelectorAll(".timeline[data-category]")].map(timeline => {
+    const fill = document.createElement("div");
+    fill.className = "timeline-progress";
+    fill.setAttribute("aria-hidden", "true");
+    timeline.appendChild(fill);
+    return { timeline, items: [...timeline.querySelectorAll(".timeline-item")] };
+  });
 
   let queued = false;
   function update() {
     queued = false;
     const line = window.innerHeight * 0.62; // the fill follows this point of the viewport
-    const rect = timeline.getBoundingClientRect();
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    const p = atBottom ? 1 : Math.max(0, Math.min(1, (line - rect.top - 12) / (rect.height - 12)));
-    timeline.style.setProperty("--tl", p.toFixed(4));
-    items.forEach(item => {
-      const dot = item.querySelector(".timeline-dot").getBoundingClientRect();
-      item.classList.toggle("passed", atBottom || dot.top + dot.height / 2 <= line);
+    timelines.forEach(({ timeline, items }) => {
+      const rect = timeline.getBoundingClientRect();
+      const p = atBottom ? 1 : Math.max(0, Math.min(1, (line - rect.top - 12) / (rect.height - 12)));
+      timeline.style.setProperty("--tl", p.toFixed(4));
+      items.forEach(item => {
+        const dot = item.querySelector(".timeline-dot").getBoundingClientRect();
+        item.classList.toggle("passed", atBottom || dot.top + dot.height / 2 <= line);
+      });
     });
   }
   const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
