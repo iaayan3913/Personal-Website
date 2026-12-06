@@ -3,17 +3,17 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/experiencesplit.html",
+      "source": "/experiencesplit",
       "destination": "/experience",
       "permanent": true
     },
     {
-      "source": "/educationsplit.html",
+      "source": "/educationsplit",
       "destination": "/education",
       "permanent": true
     },
     {
-      "source": "/projectssplit.html",
+      "source": "/projectssplit",
       "destination": "/projects",
       "permanent": true
     }
