@@ -486,6 +486,79 @@ const DATA = {
         <p>Whilst our cart did not perform as we had hoped, it gave us a clear insight into how real-time processing is critical in unstable systems and the stages of planning and development required to approach these sort of problems.</p>
         <p><strong>Open Source Code:</strong> You can <a href="https://github.com/ItzSmudge/Inverted-Pendulum-Control-System" target="_blank" style="color: var(--primary-accent); text-decoration: underline; font-weight: 500;">find the repository here</a>.</p>
         `
+      },
+      {
+        id: "proj-airspeed-loadcell",
+        name: "Drag-Disc Airspeed Sensor",
+        category: "UCL Year 3, Term 1",
+        grade: "0.395 m/s RMSE",
+        description: "Contact-based airspeed sensor: a drag disc on a load cell, read by an STM32 and streamed at 200 Hz.",
+        tags: ["STM32", "C++", "Load Cell", "Signal Processing", "Calibration", "Wind Tunnel"],
+        cover: "Images/LoadCell_Prototype.jpeg",
+        images: ["Images/LoadCell_Prototype.jpeg", "Images/hello_bb.png", "Images/Log1_Plots.png", "Images/Calibration_Tets_Plots.png"],
+        detailedDescription: `
+          <p><strong>Measuring airspeed from 2 to 10 m/s with no moving parts.</strong></p>
+          <p>This was Part 1 of a two-part sensing coursework (COMP0219), built by a team of 3. The brief was to build a contact-based airspeed sensor for a mini wind tunnel, run all the estimation on an STM32 Nucleo-F411RE and stream one value every 5 ms (200 Hz), judged against the tunnel's pitot tube.</p>
+          <p>Our sensor was a 120 mm acrylic disc held face-on to the flow by a 1 kg bar load cell. The air pushes on the disc, the load cell bends very slightly, and a 24-bit NAU7802 ADC reads the strain at 320 samples per second. Because nothing rotates, there is no bearing friction and no minimum speed before it starts reading.</p>
+          <ul>How it works:
+            <li><strong>Drag model:</strong> the force on the disc grows with the square of airspeed, so the firmware converts force back into speed using the flat-disc drag equation</li>
+            <li><strong>Two-stage calibration:</strong> coins of known mass set the load-cell scale, then a fit against the tunnel's pitot reference corrected the remaining error</li>
+            <li><strong>Adaptive filter:</strong> a low-pass filter smooths the reading in steady flow, but switches to a much faster response when it detects a sudden change in speed</li>
+            <li><strong>Real-time output:</strong> a microsecond scheduler sends the latest speed every 5 ms over USB, and restarts the ADC if it stops sending data</li>
+          </ul>
+          <p>Using the textbook drag equation alone, the sensor read about 2.9 m/s too high. After calibration, it tracked the pitot tube on demo day with a root mean square error of <strong>0.395 m/s</strong> and an average error of just +0.06 m/s.</p>
+          <p>The hardest part was the low end of the range: at 2 m/s the disc only feels about 3 g of force, so noise and drift matter far more there than at 10 m/s.</p>
+          <p>Part 2 of the coursework moved the electronics outside the tunnel entirely. See the <strong>Vision-Based Airspeed Sensor</strong> project.</p>
+        `
+      },
+      {
+        id: "proj-airspeed-vision",
+        name: "Vision-Based Airspeed Sensor",
+        category: "UCL Year 3, Term 1",
+        grade: "0.22 m/s RMSE",
+        description: "Measures airspeed by filming a swinging flap through the wind tunnel window with a Raspberry Pi 5.",
+        tags: ["Raspberry Pi 5", "Python", "OpenCV", "ArUco Markers", "Computer Vision", "Calibration"],
+        cover: "Images/Demo_day_setup.jpeg",
+        images: ["Images/Vision_Flap_Demo.mp4", "Images/Demo_day_setup.jpeg", "Images/Vision_Flap_CAD.jpeg", "Images/Demo_day_results.jpeg"],
+        detailedDescription: `
+          <p><strong>Measuring airspeed with a camera, a hinged flap and a Raspberry Pi.</strong></p>
+          <p>This was Part 2 of the COMP0219 sensing coursework, again as a team of 3. This time no electronics were allowed inside the wind tunnel, and the sensor had to fit in a 20 × 20 × 20 cm space on the mounting plate.</p>
+          <p>We built a hanging flap on a steel shaft and two bearings. The faster the air, the further the flap swings. A Raspberry Pi HQ Camera outside the window films the flap at 50 frames per second, and a Raspberry Pi 5 tracks two ArUco markers on it to measure its angle. A torque-balance model then turns that angle into airspeed.</p>
+          <ul>Key Features & Tech Stack:
+            <li><strong>Marker tracking:</strong> OpenCV finds both markers to a fraction of a pixel and corrects for lens distortion. A 1.5 ms exposure stops motion blur</li>
+            <li><strong>Physics model:</strong> balancing the air force against gravity leaves a single constant to fit from tunnel data. It beat a horizontal-drag model and matched a two-parameter power law</li>
+            <li><strong>Design change:</strong> without extra mass the flap swung up to 62° and the model broke down, so we added a 20 g weight to keep it under about 47° at 10 m/s</li>
+            <li><strong>Uncertainty:</strong> every reading is sent with its own uncertainty, combining calibration error, zero drift, flap flutter and lost frames</li>
+            <li><strong>Real-time output:</strong> a separate thread sends the latest speed over UART every 5 ms (200 Hz)</li>
+          </ul>
+          <p>Calibrating on one sweep and testing on another gave an error of <strong>0.22 m/s</strong> (RMSE). Across three demo-day runs from 2 to 10 m/s, the error was between 0.24 and 0.46 m/s, and the sensor caught every sudden burst of airflow.</p>
+          <p>Compared with the load-cell design from Part 1, this one needed no wiring inside the tunnel. The trade-off was low speeds: at 2 m/s the flap only moves about 3°, so a small change in its resting angle makes a big difference.</p>
+        `
+      },
+      {
+        id: "proj-drone-swarm",
+        name: "Secure LoRa Drone Swarm",
+        category: "UCL Year 3, Term 1",
+        grade: "Individual",
+        description: "Simulated drones on ESP32 boards that flock, pick a leader and reject forged packets over LoRa.",
+        tags: ["ESP32", "C", "FreeRTOS", "LoRa", "AES-CMAC", "MQTT", "Swarm Robotics"],
+        cover: "Images/Flock.png",
+        images: ["Images/Flock.png", "Images/fig_leader_session.png", "Images/fig_neighbours.png", "Images/Attack.png"],
+        detailedDescription: `
+          <p><strong>A drone swarm that shares its positions over radio and cannot be steered by fake data.</strong></p>
+          <p>For COMP0221, each student turned a LilyGO ESP32 LoRa board into a simulated drone flying in a 100 m cube. Every board had to fly alongside the boards built by the rest of the class, so we agreed a shared packet format and radio settings as a group.</p>
+          <p>I wrote the firmware in C on FreeRTOS and ESP-IDF. Each drone:</p>
+          <ul>
+            <li>Simulates its own flight at a steady 50 Hz, with limits on speed, acceleration and turn rate</li>
+            <li>Sends its position and velocity to the other drones over LoRa, staying under the legal 1% duty cycle</li>
+            <li>Signs every packet with AES-128-CMAC and rejects anything forged, replayed or out of range</li>
+            <li>Picks the drone with the lowest ID as leader and flocks around it using separation, cohesion, alignment and wall-avoidance rules</li>
+            <li>Publishes its state to a live 3D visualiser over Wi-Fi and MQTT at 2 Hz</li>
+          </ul>
+          <p><strong>Real-time results:</strong> logging the timing of every tick showed that the Wi-Fi driver was delaying the physics task. Pinning physics to the other CPU core cut its timing jitter from 129 µs to 22 µs. I also found that the radio library was busy-waiting during each transmission, which locked out the telemetry task. Making it sleep instead cut the worst telemetry delay from 102 ms to 4.6 ms.</p>
+          <p><strong>Security testing:</strong> all 139 packets signed with the wrong key were rejected, and another team's packets were never used. However, an attacker with the real team key could pretend to be the leader and pull the swarm into a corner. This showed that a shared key proves who is in the team, not that their data is true.</p>
+          <p>The biggest lesson was that the radio, not the processor, limited the swarm: at the 1% duty cycle each drone only hears from its neighbours about every 5 seconds, so it has to predict where they are in between.</p>
+        `
       }
     ],
     personal: [
