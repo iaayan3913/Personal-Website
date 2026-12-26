@@ -648,6 +648,28 @@ const DATA = {
         `
       },
       {
+        id: "proj-robot-arm",
+        name: "Sim-to-Real Robot Arm",
+        category: "Personal Build",
+        grade: "Robotics",
+        description: "A 3D-printed robot arm that copies its PyBullet simulation in real time.",
+        tags: ["PyBullet", "Python", "Arduino", "URDF", "Kinematics", "SG90 Servos", "3D Printing"],
+        cover: "Images/RobotArm_3DOF.mp4",
+        images: ["Images/RobotArm_3DOF.mp4", "Images/RobotArm_Sim.mp4", "Images/RobotArm_5DOF.mp4"],
+        detailedDescription: `
+        <p><strong>Moving a joint in simulation and watching the real arm follow.</strong></p>
+        <p>I built this in September 2026 to try sim-to-real for myself. The plan was a 5-degree-of-freedom arm (base, shoulder, elbow, wrist and gripper), made from 3D-printed parts and SG90 micro servos, with a matching model in PyBullet. Moving a joint slider in the simulation sends the same angle to the real servo, so the physical arm mirrors the simulated one.</p>
+        <ul>How it came together:
+          <li><strong>Simulation:</strong> I described the arm in a URDF file and loaded it into PyBullet, with a slider for each joint</li>
+          <li><strong>Hardware:</strong> 3D-printed links driven by SG90 servos, with each servo matched to its joint in the model</li>
+          <li><strong>Electronics:</strong> an Arduino Uno R3 with the same PWM servo driver I used on my Hexapod Robot, which lets the servos run from external power instead of the Arduino</li>
+          <li><strong>Sim to real:</strong> joint angles from the simulation are sent to the Arduino, which drives the servos so both arms move together</li>
+        </ul>
+        <p><strong>Going from 5 to 3 DOF:</strong> once the full arm was assembled, the SG90s could not carry the weight of the wrist, gripper and outer links. I cut the design down to 3 degrees of freedom. As well as fixing the load problem, this let me focus on the transformation matrices that link each joint angle to the position of the arm.</p>
+        <p>The videos show the final 3-DOF arm following the simulation, the original 5-DOF model in PyBullet, and the 5-DOF arm before I scaled it back.</p>
+        `
+      },
+      {
         id: "proj-FPV",
         name: "FPV Wireless Robot",
         category: "Personal Build",
